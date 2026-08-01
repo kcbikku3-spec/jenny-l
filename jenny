@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>❤️ For My Jenny ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Poppins,sans-serif;
+background:linear-gradient(180deg,#0b1020,#1d1336,#31143f);
+overflow-x:hidden;
+color:white;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-3;
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+overflow:hidden;
+z-index:-2;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+50%{
+opacity:.2;
+transform:scale(.5);
+}
+}
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:22px;
+animation:float linear forwards;
+z-index:-1;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-110vh);
+opacity:0;
+}
+}
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:30px;
+text-align:center;
+}
+
+h1{
+font-size:70px;
+font-family:"Dancing Script",cursive;
+margin-bottom:20px;
+}
+
+.typing{
+font-size:28px;
+color:#ffd8ec;
+height:40px;
+}
+
+button{
+margin-top:30px;
+padding:15px 40px;
+font-size:18px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+background:#ff4d88;
+color:white;
+transition:.4s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.card{
+background:rgba(255,255,255,.1);
+backdrop-filter:blur(12px);
+padding:40px;
+max-width:850px;
+border-radius:25px;
+line-height:1.9;
+font-size:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.gallery{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:40px;
+}
+
+.gallery img{
+width:250px;
+height:320px;
+object-fit:cover;
+border-radius:20px;
+border:5px solid white;
+transition:.4s;
+}
+
+.gallery img:hover{
+transform:scale(1.05);
+}
+
+#timer{
+font-size:30px;
+margin-top:25px;
+font-weight:bold;
+color:#ffd8ec;
+}
+
+#proposal{
+font-size:45px;
+font-family:"Dancing Script",cursive;
+margin-bottom:30px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+}
+
+#no{
+position:relative;
+}
+
+#fireworks{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:100;
+display:none;
+}
+
+footer{
+padding:30px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="stars" id="stars"></div>
+
+<section>
+
+<h1>For My Beautiful Jenny ❤️</h1>
+
+<div class="typing"></div>
+
+<button onclick="document.getElementById('letter').scrollIntoView({behavior:'smooth'})">
+Open My Heart ❤️
+</button>
+
+</section>
+
+<section id="letter">
+
+<h1>Dear Jenny ❤️</h1>
+
+<div class="card">
+
+My dearest Jenny,
+
+<br><br>
+
+Every moment with you is my favorite memory.
+
+Your smile makes every difficult day beautiful.
+
+Your kindness inspires me.
+
+Your love gives me strength.
+
+<br><br>
+
+You are not just my girlfriend—
+
+you are my best friend,
+
+my happiness,
+
+my safe place,
+
+and my forever.
+
+<br><br>
+
+No matter where life takes us,
+
+I promise to love you,
+
+respect you,
+
+support you,
+
+and always choose you.
+
+<br><br>
+
+I Love You More Than Yesterday,
+
+But Less Than Tomorrow.
+
+❤️
+
+<br><br>
+
+Forever Yours,
+
+<h2>Bibek ❤️</h2>
+
+</div>
+
+</section>
+
+<section>
+
+<h1>Our Memories ❤️</h1>
+
+<div class="gallery">
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+
+</div>
+
+</section>
+
+<section>
+
+<h1>We've Been Together ❤️</h1>
+
+<div id="timer"></div>
+
+</section>
+
+<section>
+
+<div id="proposal">
+
+Jenny ❤️
+
+<br><br>
+
+Will You Stay With Me Forever?
+
+</div>
+
+<div class="buttons">
+
+<button onclick="yesClicked()">YES ❤️</button>
+
+<button id="no">NO 😅</button>
+
+</div>
+
+</section>
+
+<footer>
+
+Made with ❤️ by <b>Bibek</b> for <b>Jenny</b>
+
+</footer>
+
+<script>
+
+const msg="Jenny ❤️ You are the best thing that has ever happened to me.";
+
+let i=0;
+
+function type(){
+
+if(i<msg.length){
+
+document.querySelector(".typing").innerHTML+=msg.charAt(i);
+
+i++;
+
+setTimeout(type,70);
+
+}
+
+}
+
+type();
+
+for(let i=0;i<250;i++){
+
+let s=document.createElement("div");
+
+s.className="star";
+
+s.style.left=Math.random()*100+"%";
+
+s.style.top=Math.random()*100+"%";
+
+s.style.animationDelay=Math.random()*3+"s";
+
+document.getElementById("stars").appendChild(s);
+
+}
+
+setInterval(()=>{
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="❤️";
+
+h.style.left=Math.random()*100+"vw";
+
+h.style.fontSize=20+Math.random()*30+"px";
+
+h.style.animationDuration=5+Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),10000);
+
+},300);
+
+const start=new Date("2025-01-01");
+
+function update(){
+
+let now=new Date();
+
+let diff=now-start;
+
+let d=Math.floor(diff/86400000);
+
+let h=Math.floor(diff/3600000)%24;
+
+let m=Math.floor(diff/60000)%60;
+
+let s=Math.floor(diff/1000)%60;
+
+document.getElementById("timer").innerHTML=
+`${d} Days ${h} Hours ${m} Minutes ${s} Seconds ❤️`;
+
+}
+
+setInterval(update,1000);
+
+update();
+
+const no=document.getElementById("no");
+
+no.addEventListener("mouseover",()=>{
+
+let x=Math.random()*300-150;
+
+let y=Math.random()*300-150;
+
+no.style.transform=`translate(${x}px,${y}px)`;
+
+});
+
+function yesClicked(){
+
+document.getElementById("fireworks").style.display="block";
+
+alert("Yay!! ❤️ I Love You Forever Jenny ❤️");
+
+fireworks();
+
+}
+
+const canvas=document.getElementById("fireworks");
+
+const ctx=canvas.getContext("2d");
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+let particles=[];
+
+function fireworks(){
+
+for(let i=0;i<300;i++){
+
+particles.push({
+
+x:innerWidth/2,
+
+y:innerHeight/2,
+
+dx:(Math.random()-0.5)*10,
+
+dy:(Math.random()-0.5)*10,
+
+life:100
+
+});
+
+}
+
+animate();
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach((p,index)=>{
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,3,0,Math.PI*2);
+
+ctx.fillStyle=`hsl(${Math.random()*360},100%,60%)`;
+
+ctx.fill();
+
+p.x+=p.dx;
+
+p.y+=p.dy;
+
+p.life--;
+
+if(p.life<=0)particles.splice(index,1);
+
+});
+
+if(particles.length>0){
+
+requestAnimationFrame(animate);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
